@@ -1,0 +1,11 @@
+{
+  "name": "capstn-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Streamage Full-Stack Application",
+  "scripts": {
+    "dev": "python dev.py",
+    "dev:concurrent": "npx -y concurrently --kill-others -n \"BACKEND,FRONTEND\" -c \"cyan,green\" \"python backend/run.py\" \"npm --prefix frontend run dev\"",
+    "start": "python dev.py"
+  }
+}
