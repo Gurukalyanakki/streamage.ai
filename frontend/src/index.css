@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+@import url('https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos');
+
+@font-face {
+  font-family: 'Geist Pixel Circle';
+  src: url('/fonts/GeistPixel-Circle.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Landing Page Matched Design Tokens */
+    --bg-base: transparent;
+    --glass-bg: rgba(18, 16, 32, 0.50);
+    --glass-bg-hover: rgba(26, 22, 48, 0.65);
+    --glass-bg-glow: linear-gradient(180deg, rgba(32, 26, 56, 0.60) 0%, rgba(16, 14, 28, 0.70) 100%);
+    --glass-bg-elevated: rgba(18, 16, 34, 0.85);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.05);
+    
+    /* Glowing Borders & Highlights */
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-hover: rgba(168, 85, 247, 0.45);
+    --glass-border-purple: rgba(168, 85, 247, 0.35);
+    --glass-border-fuchsia: rgba(232, 121, 249, 0.35);
+    --glass-border-emerald: rgba(52, 211, 153, 0.35);
+    
+    /* Typography */
+    --text-primary: #FFFFFF;
+    --text-secondary: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-purple: #D8B4FE;
+    --text-fuchsia: #F0ABFC;
+
+    /* Radii */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #06070d !important;
+  }
+
+  body {
+    background-color: transparent !important;
+    color: #FFFFFF;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    background-color: transparent !important;
+  }
+
+  .font-editorial {
+    font-family: 'Instrument Serif', 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .font-display {
+    font-family: 'BubbledotICG-FinePos', 'Geist Pixel Circle', monospace;
+  }
+
+  .master-container {
+    width: min(100% - 48px, 1200px);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1440px) {
+    .master-container {
+      width: min(100% - 80px, 1280px);
+      max-width: 1400px;
+    }
+  }
+}
+
+/* Custom Soft Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.4);
+}
+
+/* ==========================================================================
+   Landing Page Signature Glass & Glow Classes
+   ========================================================================== */
+
+/* Main Landing-Style SaaS Card */
+.saas-card {
+  background: rgba(18, 16, 32, 0.48) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saas-card:hover {
+  background: rgba(26, 22, 48, 0.62) !important;
+  border-color: rgba(168, 85, 247, 0.45) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 30px rgba(168, 85, 247, 0.22), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transform: translateY(-2px);
+}
+
+/* Glowing Highlight SaaS Card */
+.saas-card-glow {
+  background: linear-gradient(180deg, rgba(32, 26, 56, 0.60) 0%, rgba(16, 14, 30, 0.70) 100%) !important;
+  border: 1px solid rgba(168, 85, 247, 0.4) !important;
+  border-radius: 28px;
+  backdrop-filter: blur(32px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(168, 85, 247, 0.28), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saas-card-glow:hover {
+  border-color: rgba(168, 85, 247, 0.6) !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(168, 85, 247, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+/* Status / Feature Pill Capsule (Landing Page Signature) */
+.landing-status-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(18, 18, 28, 0.82);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(168, 85, 247, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.25s ease;
+}
+
+.landing-status-capsule:hover {
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6), 0 0 30px rgba(168, 85, 247, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Primary Purple-Indigo Glow Button (Landing Page Signature) */
+.btn-primary {
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px) scale(1.02);
+  background: linear-gradient(135deg, #a855f7 0%, #4f46e5 100%);
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.65), inset 0 1px 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Secondary Glass Button (Landing Page Signature) */
+.btn-secondary {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(168, 85, 247, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Inputs */
+.premium-glass-input {
+  background: rgba(18, 16, 32, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 16px;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 1px 0 rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.2s ease;
+}
+
+.premium-glass-input:focus {
+  background: rgba(26, 22, 48, 0.75) !important;
+  border-color: rgba(168, 85, 247, 0.6) !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Gradient Text Utilities */
+.text-gradient-purple {
+  background: linear-gradient(135deg, #ffffff 30%, #d8b4fe 70%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-fuchsia {
+  background: linear-gradient(135deg, #fdf4ff 20%, #f0abfc 60%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Aliases */
+.premium-glass-card {
+  @apply saas-card;
+}
+
+.premium-glass-elevated {
+  @apply saas-card-glow;
+}
+
+.glass-panel {
+  background: rgba(18, 16, 32, 0.50);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
