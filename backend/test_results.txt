@@ -1,0 +1,50 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-7.4.4, pluggy-1.6.0 -- C:\Users\guruk\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: D:\CAPSTN\backend
+plugins: anyio-4.11.0, dash-4.1.0, hypothesis-6.138.2, asyncio-0.23.3
+asyncio: mode=Mode.STRICT
+collecting ... collected 33 items
+
+test_api_endpoints.py::test_api PASSED                                   [  3%]
+test_checklist_system.py::test_personal_checklist_crud PASSED            [  6%]
+test_checklist_system.py::test_personal_checklist_isolation PASSED       [  9%]
+test_checklist_system.py::test_task_linking_and_initial_sync PASSED      [ 12%]
+test_checklist_system.py::test_task_status_sync_to_checklist PASSED      [ 15%]
+test_checklist_system.py::test_convert_checklist_item_to_task PASSED     [ 18%]
+test_checklist_system.py::test_project_checklist_and_rbac PASSED         [ 21%]
+test_complete_department_rbac.py::test_task_scoping_and_idor PASSED      [ 24%]
+test_complete_department_rbac.py::test_project_scoping_and_idor PASSED   [ 27%]
+test_complete_department_rbac.py::test_blocker_scoping_and_idor PASSED   [ 30%]
+test_complete_department_rbac.py::test_sop_scoping_and_idor PASSED       [ 33%]
+test_complete_department_rbac.py::test_workload_scoping_and_rebalance PASSED [ 36%]
+test_complete_department_rbac.py::test_analytics_scoping PASSED          [ 39%]
+test_complete_department_rbac.py::test_search_scoping PASSED             [ 42%]
+test_complete_department_rbac.py::test_coe_and_executive_protection PASSED [ 45%]
+test_enterprise_coe_features.py::test_coe_executive_overview PASSED      [ 48%]
+test_enterprise_coe_features.py::test_workforce_capacity_planning PASSED [ 51%]
+test_enterprise_coe_features.py::test_dependency_graph PASSED            [ 54%]
+test_enterprise_coe_features.py::test_executive_brief_and_risk_radar PASSED [ 57%]
+test_enterprise_coe_features.py::test_global_search PASSED               [ 60%]
+test_enterprise_coe_features.py::test_task_explainability_and_sop_guidance PASSED [ 63%]
+test_rbac_and_lifecycle.py::test_rbac_authorization PASSED               [ 66%]
+test_rbac_and_lifecycle.py::test_blocker_lifecycle_and_auto_unblock PASSED [ 69%]
+test_rbac_and_lifecycle.py::test_sop_optimization_lifecycle PASSED       [ 72%]
+test_realtime_websocket.py::test_ws_auth_rejection PASSED                [ 75%]
+test_realtime_websocket.py::test_ws_department_scoping PASSED            [ 78%]
+test_realtime_websocket.py::test_ws_event_delivery PASSED                [ 81%]
+test_realtime_websocket.py::test_ws_cross_department_event_isolation PASSED [ 84%]
+test_realtime_websocket.py::test_ws_blocker_events PASSED                [ 87%]
+test_realtime_websocket.py::test_ws_my_work_and_notifications PASSED     [ 90%]
+test_task_comments_and_followups.py::test_task_comments_lifecycle PASSED [ 93%]
+test_task_comments_and_followups.py::test_ai_follow_ups_endpoint PASSED  [ 96%]
+test_task_comments_and_followups.py::test_notifications_bulk_read PASSED [100%]
+
+============================== warnings summary ===============================
+C:\Users\guruk\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\pydantic\_internal\_config.py:271: 17 warnings
+  C:\Users\guruk\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\pydantic\_internal\_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 33 passed, 17 warnings in 12.33s =======================
